@@ -29,28 +29,39 @@ export function CookieBanner() {
       role="dialog"
       aria-live="polite"
       aria-label="Cookie preferences"
-      className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-2xl rounded-2xl border border-ink/10 bg-white p-5 text-ink shadow-xl sm:inset-x-6 sm:bottom-6"
+      className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-xl overflow-hidden rounded-2xl bg-white text-ink shadow-2xl ring-1 ring-ink/10 sm:inset-x-6 sm:bottom-6"
     >
-      <p className="text-sm leading-relaxed text-ink-soft">
-        We use cookies to understand how visitors use our site, including
-        anonymised session recordings (form fields are always masked). Without
-        your consent we only count anonymous visits, with no cookies.
-      </p>
-      <div className="mt-4 flex flex-wrap gap-3">
-        <button
-          type="button"
-          onClick={() => choose(true)}
-          className="rounded-full bg-ink px-5 py-2 text-sm font-semibold text-paper transition-colors hover:bg-teal-ink"
-        >
-          Accept
-        </button>
-        <button
-          type="button"
-          onClick={() => choose(false)}
-          className="rounded-full border border-ink/20 px-5 py-2 text-sm font-semibold text-ink transition-colors hover:border-ink/40"
-        >
-          Decline
-        </button>
+      <div className="flex h-1 w-full">
+        <span className="flex-1 bg-teal" />
+        <span className="flex-1 bg-indigo" />
+        <span className="flex-1 bg-coral" />
+        <span className="flex-1 bg-amber" />
+      </div>
+      <div className="p-5 sm:p-6">
+        <p className="font-display text-lg font-semibold">
+          Help us build a better site 🍪
+        </p>
+        <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+          We&apos;d love to see which pages are actually useful to you. With
+          your OK we use analytics cookies and anonymous session recordings,
+          and we never see what you type. No ads, no selling data.
+        </p>
+        <div className="mt-5 flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onClick={() => choose(true)}
+            className="rounded-full bg-teal px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-teal-ink"
+          >
+            Sure, accept
+          </button>
+          <button
+            type="button"
+            onClick={() => choose(false)}
+            className="rounded-full border border-ink/20 px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-ink/40"
+          >
+            No thanks
+          </button>
+        </div>
       </div>
     </div>
   );
