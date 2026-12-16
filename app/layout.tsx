@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
+import { CookieBanner } from "@/components/CookieBanner";
 import { organizationSchema, websiteSchema } from "@/lib/schema";
 import { site } from "@/content/site";
 
@@ -92,6 +93,7 @@ export default function RootLayout({
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
+        <CookieBanner />
       </body>
     </html>
   );

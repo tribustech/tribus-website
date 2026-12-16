@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
 import { site } from "@/content/site";
+import { CookieSettingsButton } from "@/components/CookieBanner";
 
 export function Footer() {
   return (
@@ -72,6 +73,8 @@ export function Footer() {
         <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-paper/15 pt-8 text-sm text-paper/50 sm:flex-row sm:items-center">
           <p>
             © {new Date().getFullYear()} {site.legalName}. All rights reserved.
+            {" · "}
+            <CookieSettingsButton className="underline-offset-4 transition-colors hover:text-teal hover:underline" />
           </p>
           <p className="font-display italic text-paper/70">{site.altTagline}</p>
         </div>
