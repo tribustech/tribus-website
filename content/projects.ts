@@ -215,17 +215,17 @@ export const projects: Project[] = [
     name: "VIC",
     tagline: "Connecting NGOs with people who want to help.",
     description:
-      "A volunteering platform that links NGOs with volunteers — discover and join organisations, sign up for open events, and log volunteering hours. A community of 2,000+ active volunteers across 150+ organisations.",
+      "A volunteering platform built for Code for Romania / Commit Global that links NGOs with volunteers — discover and join organisations, sign up for open events, log volunteering hours and track your impact. In 2026 Tribus rebuilt the mobile app around a new design (VIC 2.0): a bold visual identity, an impact dashboard, events, hours approval and organisation profiles, in Romanian and English.",
     platforms: ["Web", "Mobile"],
     industry: "Civic Tech",
     tech: ["React", "React Native", "NestJS", "PostgreSQL"],
     accent: "amber",
-    year: 2024,
+    year: 2026,
     featured: true,
+    link: "https://play.google.com/store/apps/details?id=org.commitglobal.vic",
     metrics: [
       { value: 2, suffix: "k+", label: "Active volunteers" },
       { value: 150, suffix: "+", label: "Organisations" },
-      { value: 4, suffix: "x", label: "Faster onboarding" },
     ],
   },
   {

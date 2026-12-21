@@ -98,10 +98,12 @@ export const projectMedia: Record<string, Media[]> = {
   ],
   // VIC: clean in-app screenshots (volunteering platform).
   vic: [
-    { type: "phone", src: "/images/work/vic/screen-home.webp", w: 600, h: 1300, alt: "VIC — volunteer home" },
-    { type: "phone", src: "/images/work/vic/screen-event.webp", w: 600, h: 1300, alt: "VIC — event detail" },
-    { type: "phone", src: "/images/work/vic/screen-events.webp", w: 600, h: 1300, alt: "VIC — open events" },
-    { type: "phone", src: "/images/work/vic/screen-org.webp", w: 600, h: 1300, alt: "VIC — organisation profile" },
+    { type: "phone", src: "/images/work/vic/screen-home.webp", w: 600, h: 1200, alt: "VIC — volunteer home with impact hours" },
+    { type: "phone", src: "/images/work/vic/screen-events.webp", w: 600, h: 1200, alt: "VIC — events" },
+    { type: "phone", src: "/images/work/vic/screen-hours.webp", w: 600, h: 1200, alt: "VIC — volunteering hours" },
+    { type: "phone", src: "/images/work/vic/screen-org.webp", w: 600, h: 1200, alt: "VIC — organisation profile" },
+    { type: "phone", src: "/images/work/vic/screen-profile.webp", w: 600, h: 1200, alt: "VIC — volunteer profile" },
+    { type: "phone", src: "/images/work/vic/screen-welcome.webp", w: 600, h: 1200, alt: "VIC — sign in" },
   ],
   "silent-auction": [
     { type: "phone", src: "/images/work/silent-auction/01.webp", w: 560, h: 1213, alt: "Silent Auction — live bidding" },
