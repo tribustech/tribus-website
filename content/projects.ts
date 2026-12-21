@@ -91,14 +91,7 @@ export const projects: Project[] = [
     metrics: [
       { value: 10, suffix: "+", label: "Countries deployed" },
       { value: 850, suffix: "+", label: "Polling stations" },
-      { value: 100, suffix: "%", label: "Real-time sync" },
     ],
-    testimonial: {
-      quote:
-        "Observers could report irregularities the moment they happened — transparency we couldn't achieve on paper.",
-      author: "VoteMonitor",
-      role: "Programme Lead",
-    },
   },
   {
     slug: "arhiv360",
@@ -125,18 +118,6 @@ export const projects: Project[] = [
     accent: "amber",
     year: 2023,
     featured: true,
-    // DRAFT — placeholder metrics & quote for the industry showcase. Review & refine.
-    metrics: [
-      { value: 2.5, suffix: "x", label: "Longer sessions" },
-      { value: 40, suffix: "%", label: "More songs queued" },
-      { value: 1, prefix: "<", suffix: "s", label: "Vote-to-play latency" },
-    ],
-    testimonial: {
-      quote:
-        "Juke turns a quiet room into a shared playlist in seconds — guests are hooked the moment they vote.",
-      author: "Juke",
-      role: "Founder",
-    },
   },
   {
     slug: "neuro-performance",
