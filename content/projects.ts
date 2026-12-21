@@ -229,6 +229,19 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "recorder-security-review",
+    name: "Recorder — Security Review",
+    tagline: "A white-box security review of a newsroom's web and mobile apps.",
+    description:
+      "A white-box security review of Recorder's WordPress platform and its native Android and iOS apps, across production and staging — source code, shop and donation payments, configuration and deployment. Tribus combined automated static analysis, AI-assisted review with a frontier model and manual triage: every scanner and AI result was verified by hand before it was reported, and a retest after remediation was included.",
+    platforms: ["Web", "Mobile"],
+    industry: "Cybersecurity",
+    tech: ["Static analysis", "AI-assisted review", "OWASP ASVS", "OWASP MASVS", "WordPress", "Swift", "Kotlin"],
+    accent: "indigo",
+    year: 2026,
+    featured: false,
+  },
+  {
     slug: "silent-auction",
     name: "Silent Auction",
     tagline: "Bidding for good causes, made effortless.",

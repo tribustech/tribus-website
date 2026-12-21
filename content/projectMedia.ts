@@ -105,6 +105,9 @@ export const projectMedia: Record<string, Media[]> = {
     { type: "phone", src: "/images/work/vic/screen-profile.webp", w: 600, h: 1200, alt: "VIC — volunteer profile" },
     { type: "phone", src: "/images/work/vic/screen-welcome.webp", w: 600, h: 1200, alt: "VIC — sign in" },
   ],
+  "recorder-security-review": [
+    { type: "browser", src: "/images/work/security-code-review/web-01.webp", w: 1440, h: 900, alt: "Security review — scope, method and coverage overview" },
+  ],
   "silent-auction": [
     { type: "phone", src: "/images/work/silent-auction/01.webp", w: 560, h: 1213, alt: "Silent Auction — live bidding" },
     { type: "phone", src: "/images/work/silent-auction/02.webp", w: 560, h: 1186, alt: "Silent Auction — auction item" },

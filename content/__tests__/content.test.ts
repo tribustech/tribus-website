@@ -14,9 +14,9 @@ import { getMedia } from "@/content/projectMedia";
 const ACCENTS = ["teal", "indigo", "coral", "amber", "blue", "green"];
 
 describe("projects", () => {
-  it("has 26 projects with unique slugs", () => {
-    expect(projects.length).toBe(26);
-    expect(new Set(projects.map((p) => p.slug)).size).toBe(26);
+  it("has 27 projects with unique slugs", () => {
+    expect(projects.length).toBe(27);
+    expect(new Set(projects.map((p) => p.slug)).size).toBe(27);
   });
 
   it("every project has non-empty required fields and a valid accent", () => {
