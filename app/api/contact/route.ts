@@ -44,7 +44,7 @@ export async function POST(request: Request) {
         from: "Tribus Website <onboarding@resend.dev>",
         to: [to],
         reply_to: result.data.email,
-        subject: `New enquiry from ${result.data.name}`,
+        subject: `New enquiry${sourceTag(body)} from ${result.data.name}`,
         text: `From: ${result.data.name} <${result.data.email}>\n\n${result.data.message}`,
       }),
     });
@@ -66,4 +66,12 @@ export async function POST(request: Request) {
       { status: 500 },
     );
   }
+}
+
+/** Optional "source" form field (e.g. "shopify-discounts"), sanitised for the subject line. */
+function sourceTag(body: unknown): string {
+  const raw = (body as { source?: unknown })?.source;
+  if (typeof raw !== "string") return "";
+  const clean = raw.replace(/[^a-z0-9-]/gi, "").slice(0, 40);
+  return clean ? ` [${clean}]` : "";
 }

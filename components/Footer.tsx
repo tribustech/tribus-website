@@ -41,6 +41,14 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  href="/shopify"
+                  className="text-paper/80 transition-colors hover:text-teal"
+                >
+                  Shopify apps
+                </Link>
+              </li>
             </ul>
           </div>
 

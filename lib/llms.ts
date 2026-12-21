@@ -14,6 +14,7 @@ import { projects } from "@/content/projects";
 import { team } from "@/content/team";
 import { workModel } from "@/content/workModel";
 import { absoluteUrl } from "@/lib/seo";
+import { discountsApp } from "@/content/shopify";
 
 /** Concise index — H1, summary, then link sections. */
 export function buildLlmsTxt(): string {
@@ -41,6 +42,9 @@ export function buildLlmsTxt(): string {
   );
   lines.push(
     `- [Contact](${absoluteUrl("/contact")}): How to start a project with Tribus.`,
+  );
+  lines.push(
+    `- [${discountsApp.name}](${absoluteUrl("/shopify/discounts")}): Shopify app by Tribus. ${discountsApp.summary}`,
   );
   lines.push("");
 
