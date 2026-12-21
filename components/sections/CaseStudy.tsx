@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Project } from "@/content/types";
 import { accentBg, accentSoft, accentText } from "@/lib/accents";
 import { getMedia } from "@/content/projectMedia";
+import { getCaseStudy } from "@/content/caseStudies";
 import { cn } from "@/lib/utils";
 import { Float } from "@/components/motion/Float";
 import {
@@ -24,30 +25,31 @@ export function CaseStudy({
   /* Web-led projects get the big, left-bleeding walkthrough. */
   const bleed = hero?.type === "browser";
 
-  const blocks: ShowcaseBlock[] = [
-    {
-      kicker: "Overview",
-      title: project.tagline,
-      body: project.description,
-    },
-    {
-      kicker: "Experience",
-      title: "Designed around the people using it",
-      body: `We shaped the ${project.platforms
-        .join(" & ")
-        .toLowerCase()} experience around real end-user needs, sweating the details that make it feel effortless.`,
-    },
-    {
-      kicker: "Built with",
-      title: project.tech.join(" · "),
-      body: "A stack chosen to fit the problem — reliable, maintainable and ready to scale.",
-    },
-    {
-      kicker: "Delivered",
-      title: "From discovery to production",
-      body: "Shipped with a dedicated team, iterating quickly on feedback to get a production-ready solution into users' hands.",
-    },
-  ];
+  const study = getCaseStudy(project.slug);
+  const blocks: ShowcaseBlock[] = study
+    ? [
+        { kicker: "Context", ...study.challenge },
+        { kicker: "Goal", ...study.goal },
+        { kicker: "What we built", ...study.built },
+        {
+          kicker: "Stack",
+          title: project.tech.join(" · "),
+          body: `${project.platforms.join(" & ")} · ${project.industry} · ${project.year}`,
+        },
+        { kicker: "Outcome", ...study.outcome },
+      ]
+    : [
+        {
+          kicker: "Overview",
+          title: project.tagline,
+          body: project.description,
+        },
+        {
+          kicker: "Built with",
+          title: project.tech.join(" · "),
+          body: `${project.platforms.join(" & ")} · ${project.industry} · ${project.year}`,
+        },
+      ];
 
   return (
     <article>
