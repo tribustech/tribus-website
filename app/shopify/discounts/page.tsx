@@ -110,6 +110,28 @@ export default function DiscountsAppPage() {
         </div>
       </div>
 
+      {/* Clients */}
+      <div className="mx-auto max-w-7xl px-5 pb-4 sm:px-8">
+        <p className="text-center text-sm font-semibold uppercase tracking-wider text-ink-soft">
+          Made by the team that builds e-commerce for
+        </p>
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-x-14 gap-y-6">
+          {app.clients.map((c) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              key={c.name}
+              src={c.logo}
+              alt={c.name}
+              width={c.width}
+              height={c.height}
+              loading="lazy"
+              style={{ height: 40 * (c.scale ?? 1), width: "auto" }}
+              className="select-none mix-blend-multiply"
+            />
+          ))}
+        </div>
+      </div>
+
       {/* Features */}
       <Section id="features">
         <SectionHeading
@@ -172,47 +194,95 @@ export default function DiscountsAppPage() {
       {/* Pricing */}
       <Section id="pricing">
         <SectionHeading
+          align="center"
           kicker="Pricing"
           title="Every feature on every plan."
-          description={`Plans differ only by how many orders a month use one of your campaigns. ${app.trialDays}-day free trial, billed by Shopify on your Shopify invoice.`}
+          description="Plans differ only by how many orders a month use one of your campaigns, and by the support you get."
         />
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+        <p className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-medium text-ink-soft">
+          <span>✓ {app.trialDays}-day free trial</span>
+          <span>✓ Billed by Shopify, on your Shopify invoice</span>
+          <span>✓ Change or cancel any time</span>
+        </p>
+
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {app.plans.map((p) => (
             <div
               key={p.name}
               className={cn(
-                "flex flex-col rounded-[var(--radius-xl2)] p-6 ring-1",
-                p.highlight ? "bg-ink text-paper ring-ink" : "bg-white text-ink shadow-card ring-ink/5",
+                "relative flex flex-col rounded-[var(--radius-xl2)] p-7",
+                p.highlight
+                  ? "bg-ink text-paper shadow-card-hover lg:-my-3 lg:py-10"
+                  : "bg-white text-ink shadow-card ring-1 ring-ink/5",
               )}
             >
-              <p className="font-semibold">{p.name}</p>
-              <p className="mt-3 font-display text-4xl font-bold">
+              {p.highlight && (
+                <span className="absolute -top-3 left-7 rounded-full bg-teal px-3 py-1 text-xs font-bold uppercase tracking-wider text-ink">
+                  Most popular
+                </span>
+              )}
+              <p className="font-display text-xl font-bold">{p.name}</p>
+              <p className={cn("mt-1 min-h-[3rem] text-sm", p.highlight ? "text-paper/70" : "text-ink-soft")}>{p.fit}</p>
+              <p className="mt-4 font-display text-5xl font-bold tracking-tight">
                 {p.price}
-                <span className={cn("text-base font-medium", p.highlight ? "text-paper/60" : "text-ink-soft")}>/month</span>
+                <span className={cn("text-base font-medium tracking-normal", p.highlight ? "text-paper/60" : "text-ink-soft")}>/month</span>
               </p>
-              <p className={cn("mt-3", p.highlight ? "text-paper/80" : "text-ink-soft")}>
-                {p.orders} orders with a campaign, per month
+              <p className={cn("mt-2 text-sm font-semibold", p.highlight ? "text-teal" : "text-teal-ink")}>
+                Up to {p.orders} orders with a campaign / month
               </p>
+              <div className="mt-6">
+                <AppCta
+                  placement={`pricing_${p.name.toLowerCase()}`}
+                  tone={p.highlight ? "light" : "dark"}
+                  className="w-full px-4 py-3 text-sm"
+                />
+              </div>
+              <ul className={cn("mt-7 space-y-3 border-t pt-6 text-sm", p.highlight ? "border-paper/15 text-paper/85" : "border-ink/10 text-ink-soft")}>
+                {app.included.map((f) => (
+                  <li key={f} className="flex gap-3">
+                    <Check light={p.highlight} />
+                    {f}
+                  </li>
+                ))}
+                <li className={cn("flex gap-3 font-semibold", p.highlight ? "text-paper" : "text-ink")}>
+                  <Check light={p.highlight} />
+                  {p.support}
+                </li>
+              </ul>
             </div>
           ))}
-          <div id="enterprise" className="flex flex-col rounded-[var(--radius-xl2)] bg-teal/15 p-6 ring-1 ring-teal/30">
-            <p className="font-semibold text-ink">Enterprise</p>
-            <p className="mt-3 font-display text-4xl font-bold text-ink">Custom</p>
-            <p className="mt-3 text-ink-soft">
-              Above 10,000 orders, or custom terms: onboarding, theme help and priority support.
-            </p>
+        </div>
+
+        {/* Enterprise */}
+        <div id="enterprise" className="relative mt-8 overflow-hidden rounded-[var(--radius-xl2)] bg-white p-8 shadow-card ring-1 ring-ink/5 sm:p-10">
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-1/2 bg-mesh opacity-70" />
+          <div className="relative grid gap-8 lg:grid-cols-[1fr_1.3fr_auto] lg:items-center">
+            <div>
+              <p className="font-display text-2xl font-bold text-ink">Enterprise</p>
+              <p className="mt-1 text-ink-soft">{app.enterprise.fit}</p>
+              <p className="mt-3 font-display text-3xl font-bold text-ink">Custom pricing</p>
+            </div>
+            <ul className="grid gap-3 text-ink-soft sm:grid-cols-2">
+              {app.enterprise.perks.map((perk) => (
+                <li key={perk} className="flex gap-3">
+                  <Check />
+                  {perk}
+                </li>
+              ))}
+            </ul>
             <a
               href={`mailto:${shopifyContact.sales}?subject=${encodeURIComponent("Tribus Discounts Enterprise")}`}
-              className="mt-auto pt-4 font-semibold text-teal-ink underline underline-offset-4"
+              className="inline-flex items-center justify-center rounded-full bg-ink px-7 py-3.5 font-semibold text-paper transition-transform hover:-translate-y-0.5 hover:bg-teal-ink"
             >
-              Talk to us
+              Talk to sales
             </a>
           </div>
         </div>
-        <p className="mt-6 text-ink-soft">
-          Go over your plan and your discounts keep working; we ask you to move
-          to the next plan. Enterprise plans are added to your store once we
-          agree, and you pick them on the app’s plan page like any other.
+
+        <p className="mt-6 text-center text-sm text-ink-soft">
+          Prices in USD. Go over your plan and your discounts keep working; we
+          ask you to move to the next plan. Enterprise plans are added to your
+          store once we agree, and you pick them on the app’s plan page.
         </p>
       </Section>
 
@@ -272,5 +342,22 @@ export default function DiscountsAppPage() {
         <a href={`mailto:${shopifyContact.support}`} className="underline">{shopifyContact.support}</a>
       </div>
     </>
+  );
+}
+
+function Check({ light = false }: { light?: boolean }) {
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 20 20"
+      className={cn("mt-0.5 h-4 w-4 shrink-0", light ? "text-teal" : "text-teal-ink")}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2.5}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M4 10.5l4 4 8-9" />
+    </svg>
   );
 }

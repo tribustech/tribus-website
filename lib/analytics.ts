@@ -1,4 +1,5 @@
 import posthog from "posthog-js";
+import { setAdConsent } from "@/lib/adTags";
 
 export type ConsentStatus = "granted" | "denied" | "pending";
 
@@ -10,6 +11,7 @@ export function getConsent(): ConsentStatus {
 }
 
 export function setConsent(granted: boolean) {
+  setAdConsent(granted);
   if (!enabled()) return;
   if (granted) posthog.opt_in_capturing();
   else posthog.opt_out_capturing();

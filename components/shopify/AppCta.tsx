@@ -1,6 +1,7 @@
 "use client";
 
 import { track } from "@/lib/analytics";
+import { trackConversion } from "@/lib/adTags";
 import { cn } from "@/lib/utils";
 import { discountsApp } from "@/content/shopify";
 
@@ -35,7 +36,10 @@ export function AppCta({
         target="_blank"
         rel="noopener"
         className={base}
-        onClick={() => track("shopify_install_click", { app: discountsApp.slug, placement })}
+        onClick={() => {
+          track("shopify_install_click", { app: discountsApp.slug, placement });
+          trackConversion("install_click");
+        }}
       >
         Install on Shopify
       </a>

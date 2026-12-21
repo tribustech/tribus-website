@@ -22,7 +22,19 @@ export interface Plan {
   name: string;
   price: string;
   orders: string;
+  /** One line on who the plan is for. */
+  fit: string;
+  /** Support level, shown as the plan's last line. */
+  support: string;
   highlight?: boolean;
+}
+
+export interface ClientLogo {
+  name: string;
+  logo: string;
+  width: number;
+  height: number;
+  scale?: number;
 }
 
 export interface Faq {
@@ -93,11 +105,38 @@ export const discountsApp = {
   ],
 
   plans: [
-    { name: "Starter", price: "$19", orders: "up to 100" },
-    { name: "Growth", price: "$49", orders: "up to 500", highlight: true },
-    { name: "Pro", price: "$99", orders: "up to 2,000" },
-    { name: "Plus", price: "$249", orders: "up to 10,000" },
+    { name: "Starter", price: "$19", orders: "100", fit: "For new stores running their first promotions.", support: "Email support on working days" },
+    { name: "Growth", price: "$49", orders: "500", fit: "For stores with a promotion calendar every month.", support: "Email support, replies within one working day", highlight: true },
+    { name: "Pro", price: "$99", orders: "2,000", fit: "For busy stores running several campaigns at once.", support: "Priority support" },
+    { name: "Plus", price: "$249", orders: "10,000", fit: "For high-volume stores and big seasonal sales.", support: "24/7 priority support and an onboarding call" },
   ] satisfies Plan[],
+
+  /** Included on every plan. */
+  included: [
+    "Unlimited campaigns",
+    "Real sale prices, restored on time",
+    "Tiers, free gifts and free shipping",
+    "Promo codes with usage limits",
+    "Storefront badges and progress bar",
+    "Calendar, test cart and statistics",
+  ],
+
+  enterprise: {
+    fit: "For brands above 10,000 orders a month, or with custom terms.",
+    perks: [
+      "Pricing agreed with you, invoiced by Shopify or by us",
+      "24/7 support with a dedicated contact",
+      "Onboarding and theme setup by our team",
+      "Custom storefront work on request",
+    ],
+  },
+
+  /** Brands Tribus builds e-commerce for (logos in /public/images/clients). */
+  clients: [
+    { name: "Secom", logo: "/images/clients/secom.png", width: 300, height: 96 },
+    { name: "PescarMania", logo: "/images/clients/pescarmania.png", width: 152, height: 94, scale: 1.5 },
+    { name: "Rundezvous", logo: "/images/clients/rundezvous.png", width: 248, height: 56 },
+  ] satisfies ClientLogo[] as ClientLogo[],
 
   faqs: [
     {

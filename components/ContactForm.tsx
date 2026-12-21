@@ -1,6 +1,7 @@
 "use client";
 
 import { track } from "@/lib/analytics";
+import { trackConversion } from "@/lib/adTags";
 import { useState } from "react";
 import { site } from "@/content/site";
 
@@ -52,6 +53,7 @@ export function ContactForm({
       if (json.ok) {
         setStatus("success");
         track("contact_form_submitted", source ? { source } : undefined);
+        trackConversion("lead");
         form.reset();
       } else {
         setStatus("error");
