@@ -44,8 +44,9 @@ export function Hero() {
             </span>
           </motion.div>
 
-          <motion.h1
-            variants={item}
+          {/* Headline and intro render visible from the server HTML (no fade-in)
+              so they count as the page's first paint / LCP. */}
+          <h1
             className="mt-6 font-display text-5xl font-bold leading-[1.02] tracking-tight text-ink sm:text-6xl lg:text-6xl xl:text-7xl text-balance"
           >
             We build software that{" "}
@@ -54,16 +55,15 @@ export function Hero() {
               <Underline disabled={!!reduce} />
             </span>{" "}
             forward.
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            variants={item}
+          <p
             className="mt-6 max-w-2xl text-lg text-ink-soft sm:text-xl text-balance"
           >
             {site.tagline} From discovery to production, we ship people-centric
             web and mobile products with dedicated teams — and we sweat every
             detail of the end-user experience.
-          </motion.p>
+          </p>
 
           <motion.div
             variants={item}

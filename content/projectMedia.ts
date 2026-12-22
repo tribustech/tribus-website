@@ -44,8 +44,12 @@ export const projectMedia: Record<string, Media[]> = {
   "neuro-performance": [
     { type: "mockup-wide", src: "/images/work/neuro-performance/01.webp", w: 1700, h: 674, alt: "Neuro Performance — app screens" },
   ],
-  playtech: [
-    { type: "mockup-wide", src: "/images/work/playtech/01.webp", w: 1600, h: 750, alt: "PlayTech — gaming app screens" },
+  "event-apps": [
+    { type: "phone", src: "/images/work/event-apps/screen-01.webp", w: 600, h: 1300, alt: "Event app — tech challenge start screen" },
+    { type: "phone", src: "/images/work/event-apps/screen-02.webp", w: 600, h: 1300, alt: "Event app — timed number puzzle" },
+    { type: "phone", src: "/images/work/event-apps/screen-03.webp", w: 600, h: 1300, alt: "Event app — logic question" },
+    { type: "phone", src: "/images/work/event-apps/screen-04.webp", w: 600, h: 1300, alt: "Event app — attention challenge" },
+    { type: "phone", src: "/images/work/event-apps/screen-05.webp", w: 600, h: 1300, alt: "Event app — personality result and prize draw" },
   ],
   "tattoo-app": [
     { type: "mockup-wide", src: "/images/work/tattoo-app/01.webp", w: 1600, h: 750, alt: "Tattoo App — artist & booking screens" },
@@ -98,10 +102,35 @@ export const projectMedia: Record<string, Media[]> = {
   ],
   // VIC: clean in-app screenshots (volunteering platform).
   vic: [
-    { type: "phone", src: "/images/work/vic/screen-home.webp", w: 600, h: 1300, alt: "VIC — volunteer home" },
-    { type: "phone", src: "/images/work/vic/screen-event.webp", w: 600, h: 1300, alt: "VIC — event detail" },
-    { type: "phone", src: "/images/work/vic/screen-events.webp", w: 600, h: 1300, alt: "VIC — open events" },
-    { type: "phone", src: "/images/work/vic/screen-org.webp", w: 600, h: 1300, alt: "VIC — organisation profile" },
+    { type: "phone", src: "/images/work/vic/screen-home.webp", w: 600, h: 1200, alt: "VIC — volunteer home with impact hours" },
+    { type: "phone", src: "/images/work/vic/screen-events.webp", w: 600, h: 1200, alt: "VIC — events" },
+    { type: "phone", src: "/images/work/vic/screen-hours.webp", w: 600, h: 1200, alt: "VIC — volunteering hours" },
+    { type: "phone", src: "/images/work/vic/screen-org.webp", w: 600, h: 1200, alt: "VIC — organisation profile" },
+    { type: "phone", src: "/images/work/vic/screen-profile.webp", w: 600, h: 1200, alt: "VIC — volunteer profile" },
+    { type: "phone", src: "/images/work/vic/screen-welcome.webp", w: 600, h: 1200, alt: "VIC — sign in" },
+  ],
+  hexret: [
+    { type: "shot", src: "/images/work/hexret/store-01.webp", w: 600, h: 1067, alt: "Hexret — home and daily plan" },
+    { type: "browser", src: "/images/work/hexret/web-01.webp", w: 1440, h: 900, alt: "Hexret — website" },
+    { type: "shot", src: "/images/work/hexret/store-02.webp", w: 600, h: 1067, alt: "Hexret — ranked duel: spot the flaw" },
+    { type: "shot", src: "/images/work/hexret/store-03.webp", w: 600, h: 1067, alt: "Hexret — bypass puzzle" },
+    { type: "shot", src: "/images/work/hexret/store-04.webp", w: 600, h: 1067, alt: "Hexret — config audit" },
+  ],
+  "pinpoint-arcade": [
+    { type: "phone", src: "/images/work/pinpoint/screen-home.webp", w: 600, h: 1330, alt: "Pinpoint Arcade — home with Pip" },
+    { type: "phone", src: "/images/work/pinpoint/screen-daily.webp", w: 600, h: 1330, alt: "Pinpoint Arcade — daily round result" },
+    { type: "phone", src: "/images/work/pinpoint/screen-flags.webp", w: 600, h: 1330, alt: "Pinpoint Arcade — name the flag" },
+    { type: "phone", src: "/images/work/pinpoint/screen-live.webp", w: 600, h: 1330, alt: "Pinpoint Arcade — live duel matchmaking" },
+    { type: "phone", src: "/images/work/pinpoint/screen-journey.webp", w: 600, h: 1330, alt: "Pinpoint Arcade — journey map" },
+    { type: "phone", src: "/images/work/pinpoint/screen-locker.webp", w: 600, h: 1330, alt: "Pinpoint Arcade — locker" },
+  ],
+  "crestem-ong": [
+    { type: "browser", src: "/images/work/crestem-ong/web-01.webp", w: 1440, h: 900, alt: "Creștem ONG — home" },
+    { type: "browser", src: "/images/work/crestem-ong/web-03.webp", w: 1440, h: 900, alt: "Creștem ONG — NGO evaluation matrix" },
+    { type: "browser", src: "/images/work/crestem-ong/web-02.webp", w: 1440, h: 900, alt: "Creștem ONG — resource library" },
+  ],
+  "recorder-security-review": [
+    { type: "browser", src: "/images/work/security-code-review/web-01.webp", w: 1440, h: 900, alt: "Security review — scope, method and coverage overview" },
   ],
   "silent-auction": [
     { type: "phone", src: "/images/work/silent-auction/01.webp", w: 560, h: 1213, alt: "Silent Auction — live bidding" },

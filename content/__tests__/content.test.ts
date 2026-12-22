@@ -10,13 +10,14 @@ import {
 import { services } from "@/content/services";
 import { site } from "@/content/site";
 import { getMedia } from "@/content/projectMedia";
+import { getCaseStudy } from "@/content/caseStudies";
 
 const ACCENTS = ["teal", "indigo", "coral", "amber", "blue", "green"];
 
 describe("projects", () => {
-  it("has 26 projects with unique slugs", () => {
-    expect(projects.length).toBe(26);
-    expect(new Set(projects.map((p) => p.slug)).size).toBe(26);
+  it("has 30 projects with unique slugs", () => {
+    expect(projects.length).toBe(30);
+    expect(new Set(projects.map((p) => p.slug)).size).toBe(30);
   });
 
   it("every project has non-empty required fields and a valid accent", () => {
@@ -29,6 +30,17 @@ describe("projects", () => {
       expect(p.tech.length, p.slug).toBeGreaterThan(0);
       expect(ACCENTS, p.slug).toContain(p.accent);
       expect(p.year, p.slug).toBeGreaterThan(2015);
+    }
+  });
+
+  it("every project has a full case study", () => {
+    for (const p of projects) {
+      const cs = getCaseStudy(p.slug);
+      expect(cs, p.slug).toBeDefined();
+      for (const part of [cs!.challenge, cs!.goal, cs!.built, cs!.outcome]) {
+        expect(part.title, p.slug).toBeTruthy();
+        expect(part.body, p.slug).toBeTruthy();
+      }
     }
   });
 

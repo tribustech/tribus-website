@@ -114,3 +114,16 @@ export interface SiteConfig {
   nav: { label: string; href: string }[];
   stats: Stat[];
 }
+
+export interface CaseStudySection {
+  title: string;
+  body: string;
+}
+
+/** Project case study: context, goal, what we built, outcome. */
+export interface CaseStudyContent {
+  challenge: CaseStudySection;
+  goal: CaseStudySection;
+  built: CaseStudySection;
+  outcome: CaseStudySection;
+}

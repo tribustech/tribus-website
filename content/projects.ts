@@ -91,14 +91,7 @@ export const projects: Project[] = [
     metrics: [
       { value: 10, suffix: "+", label: "Countries deployed" },
       { value: 850, suffix: "+", label: "Polling stations" },
-      { value: 100, suffix: "%", label: "Real-time sync" },
     ],
-    testimonial: {
-      quote:
-        "Observers could report irregularities the moment they happened — transparency we couldn't achieve on paper.",
-      author: "VoteMonitor",
-      role: "Programme Lead",
-    },
   },
   {
     slug: "arhiv360",
@@ -125,18 +118,6 @@ export const projects: Project[] = [
     accent: "amber",
     year: 2023,
     featured: true,
-    // DRAFT — placeholder metrics & quote for the industry showcase. Review & refine.
-    metrics: [
-      { value: 2.5, suffix: "x", label: "Longer sessions" },
-      { value: 40, suffix: "%", label: "More songs queued" },
-      { value: 1, prefix: "<", suffix: "s", label: "Vote-to-play latency" },
-    ],
-    testimonial: {
-      quote:
-        "Juke turns a quiet room into a shared playlist in seconds — guests are hooked the moment they vote.",
-      author: "Juke",
-      role: "Founder",
-    },
   },
   {
     slug: "neuro-performance",
@@ -152,16 +133,16 @@ export const projects: Project[] = [
     featured: false,
   },
   {
-    slug: "playtech",
-    name: "PlayTech",
-    tagline: "Engineering for high-scale gaming.",
+    slug: "event-apps",
+    name: "Event Micro-Apps",
+    tagline: "Small apps that make a big brand event unforgettable.",
     description:
-      "Software contributions for a demanding gaming environment, focused on performance, reliability and clean integration with existing systems.",
-    platforms: ["Web"],
-    industry: "Gaming",
-    tech: ["Angular"],
+      "A family of single-purpose apps built for corporate events and conferences, delivered with an events agency for a multinational bank's tech hub and other brands: a timed tech-puzzle challenge with personality results and a prize draw, a coffee-ordering kiosk app, QR check-in for open-doors days, live agree/disagree audience voting and quiz apps. Each one is designed, built and live in weeks, works on the guests' own phones and on kiosks, and is branded to the event.",
+    platforms: ["Web", "Mobile"],
+    industry: "Events & Fundraising",
+    tech: ["Angular", "Ionic", "Capacitor", "React", "Firebase", "GSAP"],
     accent: "indigo",
-    year: 2022,
+    year: 2025,
     featured: false,
   },
   {
@@ -234,18 +215,72 @@ export const projects: Project[] = [
     name: "VIC",
     tagline: "Connecting NGOs with people who want to help.",
     description:
-      "A volunteering platform that links NGOs with volunteers — discover and join organisations, sign up for open events, and log volunteering hours. A community of 2,000+ active volunteers across 150+ organisations.",
+      "A volunteering platform built for Code for Romania / Commit Global that links NGOs with volunteers — discover and join organisations, sign up for open events, log volunteering hours and track your impact. In 2026 Tribus rebuilt the mobile app around a new design (VIC 2.0): a bold visual identity, an impact dashboard, events, hours approval and organisation profiles, in Romanian and English.",
     platforms: ["Web", "Mobile"],
     industry: "Civic Tech",
     tech: ["React", "React Native", "NestJS", "PostgreSQL"],
     accent: "amber",
-    year: 2024,
+    year: 2026,
     featured: true,
+    link: "https://play.google.com/store/apps/details?id=org.commitglobal.vic",
     metrics: [
       { value: 2, suffix: "k+", label: "Active volunteers" },
       { value: 150, suffix: "+", label: "Organisations" },
-      { value: 4, suffix: "x", label: "Faster onboarding" },
     ],
+  },
+  {
+    slug: "hexret",
+    name: "Hexret",
+    tagline: "Your daily dose of cybersecurity.",
+    description:
+      "A cybersecurity training app for developers, students and security professionals, built by Tribus for Onexploit Security Labs. Users practise on real code, configurations and logs — spot the vulnerable line, flag the misconfiguration, build the payload — in short lessons and drills, then test themselves in ranked one-on-one duels and seasonal leaderboards. Live on the web, iOS and Android, with a Pro subscription.",
+    platforms: ["Web", "Mobile"],
+    industry: "Cybersecurity",
+    tech: ["React Native", "Expo", "React", "NestJS", "Prisma", "PostgreSQL", "RevenueCat", "DigitalOcean"],
+    accent: "teal",
+    year: 2026,
+    featured: true,
+    link: "https://hexret.com/",
+  },
+  {
+    slug: "pinpoint-arcade",
+    name: "Pinpoint Arcade",
+    tagline: "Five places a day. How close can you get?",
+    description:
+      "Tribus's own daily geography game: everyone gets the same five places each day — cities, landmarks, lakes and mountains — and drops a pin on the world map to see how many kilometres off they were. Flags and music modes, live duels against real players, a journey map, streaks, leagues and a collectible mascot keep people coming back. Built and run end to end by Tribus, on iOS, Android and the web.",
+    platforms: ["Mobile", "Web"],
+    industry: "Gaming",
+    tech: ["React Native", "Expo", "Mapbox", "NestJS", "Prisma", "PostgreSQL"],
+    accent: "amber",
+    year: 2026,
+    featured: false,
+    link: "https://play.google.com/store/apps/details?id=com.tribustech.pinpoint",
+  },
+  {
+    slug: "crestem-ong",
+    name: "Creștem ONG",
+    tagline: "Organisational development for Romanian NGOs.",
+    description:
+      "The new Creștem.ONG platform for Code for Romania: Romania's first platform dedicated to the development of non-profit organisations. NGOs assess themselves against a 10-dimension organisational development matrix, get matched to resources from a library of 100+ articles, tools and templates, and join development programmes run with funders. Tribus rebuilt the platform end to end, from the public site and library to member accounts and the evaluation flow.",
+    platforms: ["Web"],
+    industry: "Civic Tech",
+    tech: ["Next.js", "React", "Strapi", "PostgreSQL", "AWS S3", "Vercel", "Railway"],
+    accent: "blue",
+    year: 2026,
+    featured: false,
+  },
+  {
+    slug: "recorder-security-review",
+    name: "Recorder — Security Review",
+    tagline: "A white-box security review of a newsroom's web and mobile apps.",
+    description:
+      "A white-box security review of Recorder's WordPress platform and its native Android and iOS apps, across production and staging — source code, shop and donation payments, configuration and deployment. Tribus combined automated static analysis, AI-assisted review with a frontier model and manual triage: every scanner and AI result was verified by hand before it was reported, and a retest after remediation was included.",
+    platforms: ["Web", "Mobile"],
+    industry: "Cybersecurity",
+    tech: ["Static analysis", "AI-assisted review", "OWASP ASVS", "OWASP MASVS", "WordPress", "Swift", "Kotlin"],
+    accent: "indigo",
+    year: 2026,
+    featured: false,
   },
   {
     slug: "silent-auction",
