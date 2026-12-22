@@ -74,8 +74,8 @@ export default function DiscountsSupportPage() {
       <h2>Plans and billing</h2>
       <p>
         Every plan has every feature and a {app.trialDays}-day free trial;
-        plans differ by the number of orders a month that use one of your
-        campaigns. Billing is handled by Shopify. See{" "}
+        plans differ by the number of discounted orders a month, across all
+        your campaigns together. Billing is handled by Shopify. See{" "}
         <Link href="/shopify/discounts#pricing">pricing</Link>.
       </p>
 
