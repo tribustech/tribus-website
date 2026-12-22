@@ -1,6 +1,7 @@
 "use client";
 
 import { track } from "@/lib/analytics";
+import { trackConversion } from "@/lib/adTags";
 import { useState } from "react";
 import { site } from "@/content/site";
 
@@ -18,7 +19,18 @@ const ERROR_COPY: Record<string, string> = {
   network: "Network hiccup — please try again.",
 };
 
-export function ContactForm() {
+export function ContactForm({
+  source,
+  messageLabel = "What are you building?",
+  messagePlaceholder = "Tell us about your project, timeline and goals…",
+  submitLabel = "Send message",
+}: {
+  /** Where the enquiry came from (e.g. "shopify-discounts"); shown in the email subject. */
+  source?: string;
+  messageLabel?: string;
+  messagePlaceholder?: string;
+  submitLabel?: string;
+} = {}) {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string | null>(null);
 
@@ -40,7 +52,8 @@ export function ContactForm() {
 
       if (json.ok) {
         setStatus("success");
-        track("contact_form_submitted");
+        track("contact_form_submitted", source ? { source } : undefined);
+        trackConversion("lead");
         form.reset();
       } else {
         setStatus("error");
@@ -79,6 +92,7 @@ export function ContactForm() {
         aria-hidden
         className="hidden"
       />
+      {source && <input type="hidden" name="source" value={source} />}
 
       <Field label="Your name" htmlFor="name">
         <input
@@ -104,14 +118,14 @@ export function ContactForm() {
         />
       </Field>
 
-      <Field label="What are you building?" htmlFor="message">
+      <Field label={messageLabel} htmlFor="message">
         <textarea
           id="message"
           name="message"
           required
           rows={5}
           className="input resize-none"
-          placeholder="Tell us about your project, timeline and goals…"
+          placeholder={messagePlaceholder}
         />
       </Field>
 
@@ -129,7 +143,7 @@ export function ContactForm() {
         disabled={status === "submitting"}
         className="inline-flex w-full items-center justify-center rounded-full bg-ink px-7 py-4 text-base font-semibold text-paper transition-all hover:bg-teal-ink disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
       >
-        {status === "submitting" ? "Sending…" : "Send message"}
+        {status === "submitting" ? "Sending…" : submitLabel}
       </button>
 
       <style>{`

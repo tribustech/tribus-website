@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { getConsent, setConsent } from "@/lib/analytics";
+import { hasAdConsent, loadAdTags } from "@/lib/adTags";
 
 export const OPEN_COOKIE_SETTINGS = "tribus:open-cookie-settings";
 
@@ -12,6 +13,7 @@ export function CookieBanner() {
     // Decide on the client only: consent lives in the browser.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setOpen(getConsent() === "pending");
+    if (hasAdConsent()) loadAdTags();
     const reopen = () => setOpen(true);
     window.addEventListener(OPEN_COOKIE_SETTINGS, reopen);
     return () => window.removeEventListener(OPEN_COOKIE_SETTINGS, reopen);
@@ -43,8 +45,9 @@ export function CookieBanner() {
         </p>
         <p className="mt-2 text-sm leading-relaxed text-ink-soft">
           We&apos;d love to see which pages are actually useful to you. With
-          your OK we use analytics cookies and anonymous session recordings,
-          and we never see what you type. No ads, no selling data.
+          your OK we use analytics cookies, anonymous session recordings, and
+          Google and Meta cookies that tell us which of our ads brought you
+          here. We never see what you type, and we never sell data.
         </p>
         <div className="mt-5 flex flex-wrap items-center gap-3">
           <button
