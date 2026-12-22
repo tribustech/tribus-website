@@ -161,7 +161,7 @@ export const discountsApp = {
     },
     {
       q: "What counts as an order on my plan?",
-      a: "An order that used at least one of your campaigns. Orders without a campaign don’t count. If you go over, your discounts keep working; we ask you to move to the next plan.",
+      a: "Every order where at least one of your campaigns applied, counted once, across all your campaigns together. Orders without a discount don’t count. If you go over, your discounts keep working; we ask you to move to the next plan.",
     },
   ] satisfies Faq[],
 };

@@ -197,7 +197,7 @@ export default function DiscountsAppPage() {
           align="center"
           kicker="Pricing"
           title="Every feature on every plan."
-          description="Plans differ only by how many orders a month use one of your campaigns, and by the support you get."
+          description="Plans differ only by how many discounted orders you get a month, across all your campaigns together, and by the support you get."
         />
         <p className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-medium text-ink-soft">
           <span>✓ {app.trialDays}-day free trial</span>
@@ -228,7 +228,7 @@ export default function DiscountsAppPage() {
                 <span className={cn("text-base font-medium tracking-normal", p.highlight ? "text-paper/60" : "text-ink-soft")}>/month</span>
               </p>
               <p className={cn("mt-2 text-sm font-semibold", p.highlight ? "text-teal" : "text-teal-ink")}>
-                Up to {p.orders} orders with a campaign / month
+                Up to {p.orders} discounted orders / month
               </p>
               <div className="mt-6">
                 <AppCta
@@ -280,7 +280,9 @@ export default function DiscountsAppPage() {
         </div>
 
         <p className="mt-6 text-center text-sm text-ink-soft">
-          Prices in USD. Go over your plan and your discounts keep working; we
+          Prices in USD. A discounted order is any order where at least one of
+          your campaigns applied, counted once across all campaigns; orders
+          with no discount don’t count. Go over your plan and your discounts keep working; we
           ask you to move to the next plan. Enterprise plans are added to your
           store once we agree, and you pick them on the app’s plan page.
         </p>
