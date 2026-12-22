@@ -59,3 +59,37 @@ export const accentRing: Record<Accent, string> = {
   blue: "ring-blue",
   green: "ring-green",
 };
+
+/**
+ * Foreground to use on a solid accent surface. Light accents (teal, amber,
+ * green) fail contrast with white, so they take near-black text; the deeper
+ * accents take white text over a slight darkening scrim (see `accentScrim`).
+ */
+export const accentOn: Record<Accent, "dark" | "light"> = {
+  teal: "dark",
+  indigo: "light",
+  coral: "light",
+  amber: "dark",
+  blue: "light",
+  green: "dark",
+};
+
+/** Black scrim opacity laid over accent surfaces that carry white text (AA). */
+export const accentScrim: Record<Accent, number> = {
+  teal: 0,
+  indigo: 0.16,
+  coral: 0.14,
+  amber: 0,
+  blue: 0.06,
+  green: 0,
+};
+
+/** Darkened accent for small text on paper/white (≥ 4.5:1). */
+export const accentInk: Record<Accent, string> = {
+  teal: "#00756f",
+  indigo: "#5254c7",
+  coral: "#b63a48",
+  amber: "#8f5b00",
+  blue: "#1c6bb0",
+  green: "#4a7212",
+};
