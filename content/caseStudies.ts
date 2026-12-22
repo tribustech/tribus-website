@@ -513,20 +513,20 @@ export const caseStudies: Record<string, CaseStudyContent> = {
   },
   pescarmania: {
     challenge: {
-      title: "A huge catalogue that needed to sell itself",
-      body: "PescarMania sells premium fishing equipment across thousands of products, from carp and feeder to predator fishing, baits, clothing, camping and boats.",
+      title: "Thousands of products from a dozen suppliers",
+      body: "PescarMania sells premium fishing gear across carp, feeder and predator fishing, baits, clothing, camping and boats. The catalogue came from more than ten suppliers, each with its own CSV or XML feed, format and level of detail.",
     },
     goal: {
-      title: "Easy to browse, easy to buy",
-      body: "A well-organised catalogue with promotions, wishlists and secure payments.",
+      title: "One clean catalogue on a modern store",
+      body: "Move the shop to Shopify with every supplier's products imported consistently: variants, images, prices, stock and the right VAT rate, so customers can browse and buy easily.",
     },
     built: {
-      title: "A full e-commerce store",
-      body: "An online store with a deep category structure, product filters, wishlists, promotions and online payment.",
+      title: "A Shopify store and a product import pipeline",
+      body: "We processed each supplier feed, cleaned and validated the data, converted prices, variants and attributes to Shopify's format, flagged reduced-VAT products, mapped everything into collections and checked every import for missing images or broken variants. On top: the store setup, filters and online payments.",
     },
     outcome: {
-      title: "Live and selling online",
-      body: "The store is live, with the full catalogue, promotions and online payments in place.",
+      title: "A full catalogue, live and selling",
+      body: "The store runs on Shopify with the suppliers' catalogues imported in a consistent structure, ready to grow as new suppliers are added.",
     },
   },
   wwf: {
