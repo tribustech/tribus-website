@@ -7,9 +7,9 @@
  */
 
 export const shopifyContact = {
-  support: "support@wearetribus.com",
-  sales: "sales@wearetribus.com",
-  privacy: "privacy@wearetribus.com",
+  support: "shopify@wearetribus.com",
+  sales: "shopify@wearetribus.com",
+  privacy: "shopify@wearetribus.com",
 };
 
 export interface Feature {
