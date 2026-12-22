@@ -525,8 +525,8 @@ export const caseStudies: Record<string, CaseStudyContent> = {
       body: "An online store with a deep category structure, product filters, wishlists, promotions and online payment.",
     },
     outcome: {
-      title: "A store we now co-own",
-      body: "The store is live, and Tribus is now a partner in the business.",
+      title: "Live and selling online",
+      body: "The store is live, with the full catalogue, promotions and online payments in place.",
     },
   },
   wwf: {
